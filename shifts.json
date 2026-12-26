@@ -244,40 +244,40 @@
   "startTime": "06:15",
   "endTime": "12:45",
   "startTime2": "06:30",
-  "endTime2": "11:00",
+  "endTime2": "10:30",
   "personA": "廖苏宁",
   "personB": "金梦洁",
-  "note": "第一班"
+  "note": "第一班，中场控6:30-11:50"
  },
  {
   "date": "2026-12-31",
-  "startTime": "10:00",
-  "endTime": "16:30",
-  "startTime2": "11:00",
-  "endTime2": "15:30",
+  "startTime": "11:00",
+  "endTime": "17:30",
+  "startTime2": "10:30",
+  "endTime2": "14:30",
   "personA": "宋睿",
   "personB": "底耀松",
-  "note": "第二班"
+  "note": "第二班，中场控11:50-17:10"
  },
  {
   "date": "2026-12-31",
-  "startTime": "14:30",
-  "endTime": "21:00",
-  "startTime2": "15:30",
-  "endTime2": "20:00",
+  "startTime": "16:00",
+  "endTime": "22:30",
+  "startTime2": "14:30",
+  "endTime2": "18:30",
   "personA": "鱼鱼",
   "personB": "司士钊",
-  "note": "第三班"
+  "note": "第三班，中场控17:10-22:30"
  },
  {
   "date": "2026-12-31",
   "startTime": "18:00",
   "endTime": "23:59",
-  "startTime2": "20:00",
-  "endTime2": "23:59",
+  "startTime2": "18:30",
+  "endTime2": "22:30",
   "personA": "李梦雨",
-  "personB": "徐晟轶",
-  "note": "第四班，原打卡至24:30，原直播至24:30"
+  "personB": "",
+  "note": "第四班，原打卡至24:30"
  },
  {
   "date": "2027-01-01",
@@ -295,17 +295,17 @@
   "endTime": "16:30",
   "startTime2": "11:00",
   "endTime2": "15:30",
+  "personA": "鱼鱼",
+  "personB": "底耀松",
+  "note": "第二班"
+ },
+ {
+  "date": "2027-01-01",
+  "startTime": "14:30",
+  "endTime": "21:00",
+  "startTime2": "15:30",
+  "endTime2": "20:00",
   "personA": "待定",
-  "personB": "底耀松",
-  "note": "第二班"
- },
- {
-  "date": "2027-01-01",
-  "startTime": "14:30",
-  "endTime": "21:00",
-  "startTime2": "15:30",
-  "endTime2": "20:00",
-  "personA": "鱼鱼",
   "personB": "司士钊",
   "note": "第三班"
  },
@@ -327,27 +327,27 @@
   "endTime2": "11:00",
   "personA": "廖苏宁",
   "personB": "金梦洁",
-  "note": "第一班"
+  "note": "第一班，中场控6:30-11:50"
  },
  {
   "date": "2027-01-02",
-  "startTime": "10:00",
-  "endTime": "16:30",
+  "startTime": "11:00",
+  "endTime": "17:30",
   "startTime2": "11:00",
   "endTime2": "15:30",
   "personA": "宋睿",
-  "personB": "底耀松",
-  "note": "第二班"
+  "personB": "司士钊",
+  "note": "第二班，中场控11:50-17:10"
  },
  {
   "date": "2027-01-02",
-  "startTime": "14:30",
-  "endTime": "21:00",
+  "startTime": "16:00",
+  "endTime": "22:30",
   "startTime2": "15:30",
   "endTime2": "20:00",
   "personA": "鱼鱼",
-  "personB": "司士钊",
-  "note": "第三班"
+  "personB": "徐晟轶",
+  "note": "第三班，中场控17:10-22:30"
  },
  {
   "date": "2027-01-02",
@@ -356,7 +356,7 @@
   "startTime2": "20:00",
   "endTime2": "23:59",
   "personA": "李梦雨",
-  "personB": "徐晟轶",
+  "personB": "",
   "note": "第四班，原打卡至24:30，原直播至24:30"
  },
  {
