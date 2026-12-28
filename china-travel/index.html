@@ -30,6 +30,7 @@ h2{font-size:17px;margin:20px 4px 10px}
 .tag{display:inline-block;background:#e3f2ea;color:#0d6e4f;border-radius:12px;padding:2px 9px;margin-right:6px;font-size:12px}
 .grow{display:flex;gap:8px;margin:10px 0}.grow button{flex:1;padding:11px;border:0;border-radius:12px;background:#0d6e4f;color:#fff;font-size:15px;cursor:pointer}
 .grow button.alt{background:#e3f2ea;color:#0d6e4f}
+.navrow{display:flex;gap:8px;margin:12px 0}.navrow a{flex:1;text-align:center;padding:13px 6px;border-radius:12px;background:#0d6e4f;color:#fff;font-size:15px;font-weight:600;text-decoration:none}.navrow a.baidu{background:#e3f2ea;color:#0d6e4f}
 .empty{text-align:center;color:#7a8a82;padding:30px 0}
 footer{text-align:center;color:#8a9a92;font-size:12px;padding:10px 16px 30px;line-height:1.7}
 #viewer{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:99}
@@ -77,6 +78,9 @@ let cur=null,idx=0;
 function spot(id){
  cur=spots.find(s=>s.id===+id); if(!cur){home();return} idx=0;
  const g=cur.guide||{};
+ const kw=encodeURIComponent(((cur.city||'')+' '+cur.name).trim());
+ const amap='https://uri.amap.com/search?keyword='+kw+'&src=china-travel&callnative=1';
+ const baidu='https://api.map.baidu.com/place/search?query='+encodeURIComponent(cur.name)+'&region='+encodeURIComponent(cur.city||cur.province||'')+'&output=html&src=china-travel';
  app.innerHTML=`<button class="back" onclick="history.back()">← 返回</button>
  <h2 style="font-size:21px;margin-top:2px">${esc(cur.name)}</h2>
  <div class="meta">${esc(cur.province)} · ${esc(cur.city)} · ${esc(cur.type)} ${(cur.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
@@ -85,6 +89,7 @@ function spot(id){
  <div class="grow"><button class="alt" onclick="move(-1)">← 上一张</button><button onclick="move(1)">下一张 →</button></div>
  <div class="thumbs">${cur.images.map((u,i)=>`<img loading="lazy" onerror="imgErr(this)" class="${i===0?'on':''}" src="${esc(u)}" onclick="setImg(${i})" alt="">`).join('')}</div>`
  :'<div class="empty">该景区暂无实景照片</div>'}
+ <div class="navrow"><a href="${amap}" target="_blank" rel="noopener">🧭 高德地图导航</a><a class="baidu" href="${baidu}" target="_blank" rel="noopener">百度地图</a></div>
  <div class="panel"><h3>📖 景区介绍</h3>${esc(cur.intro)}</div>
  <div class="panel"><h3>🏮 经典故事</h3>${esc(cur.story)}</div>
  <div class="panel"><h3>🧭 旅游攻略</h3>🗓️ 最佳时间：${esc(g.bestTime)}\n🚶 怎么玩：${esc(g.route)}\n🎫 门票预约：${esc(g.ticket)}\n🚌 交通：${esc(g.transport)}\n🍜 吃住：${esc(g.foodStay)}\n⚠️ 避坑：${esc(g.tips)}</div>
