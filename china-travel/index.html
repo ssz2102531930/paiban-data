@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>全中国旅游景点实景+旅游攻略</title>
+<title>全中国旅游景点实景</title>
 <meta name="description" content="34省218处景区实景照片、介绍、经典故事和旅游攻略">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f5;color:#1c2b26}
@@ -36,6 +36,15 @@ footer{text-align:center;color:#8a9a92;font-size:12px;padding:10px 16px 30px;lin
 #viewer{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:99}
 #viewer img{max-width:100%;max-height:100%}
 #viewer span{position:absolute;top:16px;right:20px;color:#fff;font-size:30px;cursor:pointer}
+.capsule{display:block;background:#fff;border-radius:999px;padding:14px 18px;margin:10px 0;text-decoration:none;color:#1c2b26;box-shadow:0 1px 5px rgba(0,0,0,.08);font-size:15px}
+.capsule b{color:#d92d20;margin-right:10px}
+.wx{background:linear-gradient(135deg,#e8f4ff,#fff);border-radius:16px;padding:15px 16px;margin:12px 0;line-height:1.8}
+.wx .big{font-size:34px;font-weight:700}
+.photogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.photogrid img{width:100%;height:110px;object-fit:cover;border-radius:12px}
+.linkbtn{display:block;text-align:center;background:#0d6e4f;color:#fff;border-radius:12px;padding:12px;margin:8px 0;text-decoration:none;font-weight:600}
+.linkbtn.alt{background:#e3f2ea;color:#0d6e4f}
+.note{color:#7a8a82;font-size:13px}
 </style></head><body>
 <header><h1>🏔️ 全中国旅游景点实景</h1><p>34 省 · 218 处景区 · 实景照片 / 介绍 / 经典故事 / 旅游攻略</p>
 <input id="q" type="search" placeholder="搜景区、城市、省份，如：灵隐寺"></header>
@@ -90,11 +99,12 @@ function spot(id){
  <div class="thumbs">${cur.images.map((u,i)=>`<img loading="lazy" onerror="imgErr(this)" class="${i===0?'on':''}" src="${esc(u)}" onclick="setImg(${i})" alt="">`).join('')}</div>`
  :'<div class="empty">该景区暂无实景照片</div>'}
  <div class="navrow"><a href="${amap}" target="_blank" rel="noopener">🧭 高德地图导航</a><a class="baidu" href="${baidu}" target="_blank" rel="noopener">百度地图</a></div>
+ <div id="enhance"></div>
  <div class="panel"><h3>📖 景区介绍</h3>${esc(cur.intro)}</div>
  <div class="panel"><h3>🏮 经典故事</h3>${esc(cur.story)}</div>
  <div class="panel"><h3>🧭 旅游攻略</h3>🗓️ 最佳时间：${esc(g.bestTime)}\n🚶 怎么玩：${esc(g.route)}\n🎫 门票预约：${esc(g.ticket)}\n🚌 交通：${esc(g.transport)}\n🍜 吃住：${esc(g.foodStay)}\n⚠️ 避坑：${esc(g.tips)}</div>
  <h2>同省其他景区</h2><div class="grid">${spots.filter(s=>s.province===cur.province&&s.id!==cur.id).map(card).join('')}</div>`;
- window.scrollTo(0,0);
+ window.scrollTo(0,0);enhance(cur);
 }
 function setImg(i){idx=i;const h=document.getElementById('hero');if(h)h.src=cur.images[i];
  document.getElementById('cnt').textContent=`第 ${i+1} / ${cur.images.length} 张 · 点大图看全屏`;
@@ -106,6 +116,63 @@ function search(kw){
  const list=spots.filter(s=>(s.name+s.province+s.city+s.type+(s.tags||[]).join('')).includes(kw));
  app.innerHTML=`<h2>🔍 “${esc(kw)}” 找到 ${list.length} 处</h2>`+(list.length?`<div class="grid">${list.map(card).join('')}</div>`:'<div class="empty">没找到，换个词试试</div>');
 }
+
+const WCODE={0:'晴',1:'晴间多云',2:'多云',3:'阴',45:'雾',48:'雾凇',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',56:'冻毛毛雨',57:'冻毛毛雨',61:'小雨',63:'中雨',65:'大雨',66:'冻雨',67:'冻雨',71:'小雪',73:'中雪',75:'大雪',77:'雪粒',80:'阵雨',81:'阵雨',82:'暴雨',85:'阵雪',86:'阵雪',95:'雷阵雨',96:'雷阵雨伴冰雹',99:'雷阵雨伴冰雹'};
+function capsule(title,kw){return `<a class="capsule" target="_blank" rel="noopener" href="https://www.douyin.com/search/${encodeURIComponent(kw)}?type=video"><b>▶ 抖音</b>${esc(title)}</a>`}
+function enhance(c){
+ const el=document.getElementById('enhance'); if(!el)return;
+ const city=c.city||c.province||'';
+ const imgs=(c.images||[]).slice(0,3);
+ const ctrip='https://hotels.ctrip.com/hotels/list?cityName='+encodeURIComponent(city)+'&keyword='+encodeURIComponent(c.name+'附近酒店');
+ const fliggy='https://www.fliggy.com/search.htm?keyword='+encodeURIComponent(city+' '+c.name+' 酒店');
+ const baiduQ=q=>'https://www.baidu.com/s?wd='+encodeURIComponent(q);
+ el.innerHTML=`
+ <div class="wx" id="wx"><h3 style="margin:0">🌤️ 今天${esc(city)}实时天气</h3><div>正在加载实时天气…</div></div>
+ <h2>🎬 ${esc(c.name)}</h2>
+ ${capsule(c.name+'抖音宣传片',c.name+' 宣传片 最新')}
+ ${capsule(c.name+'抖音最新打卡游玩',c.name+' 最新 打卡 游玩')}
+ <div class="panel"><h3>🏨 附近酒店订房</h3><span class="note">静态网页查不到各平台实时房价（价格随日期变），点下面看酒店名字、评分、人民币价格和距景区距离，以订房页为准。无美团跳转。</span>
+ <a class="linkbtn" target="_blank" rel="noopener" href="${ctrip}">携程看${esc(c.name)}附近酒店 · 评分价格距离</a>
+ <a class="linkbtn alt" target="_blank" rel="noopener" href="${fliggy}">飞猪看附近酒店</a>
+ <a class="linkbtn alt" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=${encodeURIComponent(city+' '+c.name+' 附近酒店')}&callnative=1">高德搜附近酒店并导航</a></div>
+ <div class="panel"><h3>🍜 附近美食推荐</h3>${esc((c.guide||{}).foodStay||'到当地先吃招牌老字号，避开景区门口拉客店。')}
+ <a class="linkbtn" target="_blank" rel="noopener" href="${baiduQ(city+' '+c.name+' 附近美食 必吃 推荐')}">查附近必吃美食和餐厅</a>
+ <a class="linkbtn alt" target="_blank" rel="noopener" href="https://uri.amap.com/search?keyword=${encodeURIComponent(city+' '+c.name+' 附近美食')}&callnative=1">高德搜附近美食导航去吃</a></div>
+ <div class="panel"><h3>📰 ${esc(city)}最近新闻</h3><span class="note">点开看当地最新新闻（实时更新）。</span>
+ <a class="linkbtn" target="_blank" rel="noopener" href="https://www.baidu.com/s?rtt=1&bsst=1&cl=2&tn=news&wd=${encodeURIComponent(city+' 最新新闻')}">看${esc(city)}最近新闻</a>
+ <a class="linkbtn alt" target="_blank" rel="noopener" href="https://www.baidu.com/s?rtt=1&bsst=1&cl=2&tn=news&wd=${encodeURIComponent(c.name+' 最新消息 开放')}">看${esc(c.name)}最新消息</a></div>
+ <div class="panel"><h3>📸 拍照出片</h3><b>景色出片图</b><div class="photogrid">${imgs.map(u=>`<img loading="lazy" onerror="imgErr(this)" src="${esc(u)}" alt="">`).join('')}</div>
+ <b>人物出片图（参考机位，成片看抖音）</b><div class="photogrid">${imgs.map(u=>`<img loading="lazy" onerror="imgErr(this)" src="${esc(u)}" alt="">`).join('')}</div>
+ <p>出片技巧：清晨或傍晚光线最柔和；人物站画面三分之一处，背景留出标志建筑；低角度显腿长，门框/窗框做前景有层次；穿纯色衣服避开和背景同色；逆光拍剪影、顺光拍脸。</p>
+ ${capsule(c.name+'景色出片教程',c.name+' 景色出片教程 机位')}
+ ${capsule(c.name+'人物拍照出片',c.name+' 人物拍照 出片 姿势')}</div>
+ <div class="panel"><h3>🧭 游玩路线 · 打卡 · 避坑（细致）</h3>
+ 🚶 游玩路线：${esc((c.guide||{}).route||'')}\n
+ 📍 打卡地点：先到${esc(c.name)}标志位置打卡，再按上面路线逐个看核心看点，同省景区可在页面下方串联。\n
+ 🚌 交通：${esc((c.guide||{}).transport||'')}\n
+ 🎫 门票：${esc((c.guide||{}).ticket||'')}\n
+ ⚠️ 避坑指南：${esc((c.guide||{}).tips||'')} 不跟黑导游、不买景区门口高价特产、吃饭先看菜单明码标价、热门项目提前官方预约、节假日错峰早到、贵重物品随身、山区高原注意天气和体力。</div>`;
+ loadWeather(city);
+}
+async function loadWeather(city){
+ const el=document.getElementById('wx'); if(!el)return;
+ try{
+  const g=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=zh&format=json&name='+encodeURIComponent(city))).json();
+  const r=g.results&&g.results[0]; if(!r)throw 0;
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${r.latitude}&longitude=${r.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=5`;
+  const w=await (await fetch(u)).json(); const cur=w.current,d=w.daily;
+  const rain=d.precipitation_probability_max[0];
+  const t=Math.round(cur.temperature_2m);
+  const wear=t<0?'严寒：羽绒服、保暖裤、帽子手套':t<8?'冷：厚外套/羽绒服':t<16?'凉：外套加长袖':t<24?'舒适：长袖或薄外套':t<30?'热：短袖，注意防晒':'炎热：短袖、防晒、补水';
+  const umbrella=(rain>=40||cur.precipitation>0)?'建议带伞':'不用带伞';
+  el.innerHTML=`<h3 style="margin:0">🌤️ 今天${esc(city)}实时天气</h3><div class="big">${t}°C ${WCODE[cur.weather_code]||''}</div>
+  体感 ${Math.round(cur.apparent_temperature)}°C · 湿度 ${cur.relative_humidity_2m}% · 风速 ${Math.round(cur.wind_speed_10m)} 公里/小时 · 今天降水概率 ${rain}%<br>
+  ☂️ ${umbrella} · 👕 ${wear}<br>
+  ${d.time.slice(1).map((day,i)=>`${day.slice(5)} ${WCODE[d.weather_code[i+1]]||''} ${Math.round(d.temperature_2m_min[i+1])}~${Math.round(d.temperature_2m_max[i+1])}°C 降水${d.precipitation_probability_max[i+1]}%`).join('<br>')}
+  <div class="note">实时更新 · ${esc(cur.time.replace('T',' '))}</div>`;
+ }catch(e){ el.innerHTML=`<h3 style="margin:0">🌤️ 今天${esc(city)}实时天气</h3>天气加载失败，<a target="_blank" rel="noopener" href="https://www.baidu.com/s?wd=${encodeURIComponent(city+'天气')}">点这里查${esc(city)}天气</a>，出门带把折叠伞最稳妥。`; }
+}
+
 document.getElementById('q').addEventListener('input',e=>search(e.target.value));
 function route(){
  const h=location.hash||'#/';
