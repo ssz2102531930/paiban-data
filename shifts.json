@@ -255,7 +255,7 @@
   "endTime": "16:30",
   "startTime2": "11:00",
   "endTime2": "15:30",
-  "personA": "宋睿",
+  "personA": "鱼鱼",
   "personB": "底耀松",
   "note": "第二班"
  },
@@ -265,9 +265,19 @@
   "endTime": "21:00",
   "startTime2": "15:30",
   "endTime2": "20:00",
-  "personA": "鱼鱼",
+  "personA": "李梦雨",
   "personB": "司士钊",
   "note": "第三班"
+ },
+ {
+  "date": "2026-12-31",
+  "startTime": "18:00",
+  "endTime": "23:59",
+  "startTime2": "20:00",
+  "endTime2": "23:59",
+  "personA": "李梦雨",
+  "personB": "徐晟轶",
+  "note": "第四班，原打卡至24:30，原直播至24:30"
  },
  {
   "date": "2027-01-01",
@@ -285,7 +295,7 @@
   "endTime": "16:30",
   "startTime2": "11:00",
   "endTime2": "15:30",
-  "personA": "鱼鱼",
+  "personA": "宋睿",
   "personB": "底耀松",
   "note": "第二班"
  },
@@ -295,9 +305,19 @@
   "endTime": "21:00",
   "startTime2": "15:30",
   "endTime2": "20:00",
-  "personA": "李梦雨",
+  "personA": "鱼鱼",
   "personB": "司士钊",
   "note": "第三班"
+ },
+ {
+  "date": "2027-01-01",
+  "startTime": "18:00",
+  "endTime": "23:59",
+  "startTime2": "20:00",
+  "endTime2": "23:59",
+  "personA": "李梦雨",
+  "personB": "徐晟轶",
+  "note": "第四班，原打卡至24:30，原直播至24:30"
  },
  {
   "date": "2027-01-02",
@@ -315,7 +335,7 @@
   "endTime": "16:30",
   "startTime2": "11:00",
   "endTime2": "15:30",
-  "personA": "宋睿",
+  "personA": "鱼鱼",
   "personB": "底耀松",
   "note": "第二班"
  },
@@ -325,7 +345,7 @@
   "endTime": "21:00",
   "startTime2": "15:30",
   "endTime2": "20:00",
-  "personA": "鱼鱼",
+  "personA": "李梦雨",
   "personB": "司士钊",
   "note": "第三班"
  },
