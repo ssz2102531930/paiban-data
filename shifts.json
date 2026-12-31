@@ -365,19 +365,9 @@
   "endTime": "21:00",
   "startTime2": "15:30",
   "endTime2": "20:00",
-  "personA": "待定",
-  "personB": "司士钊",
-  "note": "第三班"
- },
- {
-  "date": "2027-01-03",
-  "startTime": "18:00",
-  "endTime": "23:59",
-  "startTime2": "20:00",
-  "endTime2": "23:59",
   "personA": "李梦雨",
   "personB": "徐晟轶",
-  "note": "第四班，原打卡至24:30，原直播至24:30"
+  "note": "第三班"
  },
  {
   "date": "2027-01-04",
@@ -406,7 +396,7 @@
   "startTime2": "15:30",
   "endTime2": "20:00",
   "personA": "鱼鱼",
-  "personB": "司士钊",
+  "personB": "徐晟轶",
   "note": "第三班"
  },
  {
@@ -416,7 +406,7 @@
   "startTime2": "20:00",
   "endTime2": "23:59",
   "personA": "李梦雨",
-  "personB": "徐晟轶",
+  "personB": "司士钊",
   "note": "第四班，原打卡至24:30，原直播至24:30"
  },
  {
@@ -484,30 +474,10 @@
   "startTime": "11:00",
   "endTime": "17:30",
   "startTime2": "11:00",
-  "endTime2": "15:30",
+  "endTime2": "15:00",
   "personA": "宋睿",
   "personB": "底耀松",
   "note": "第二班"
- },
- {
-  "date": "2027-01-07",
-  "startTime": "14:30",
-  "endTime": "21:00",
-  "startTime2": "15:30",
-  "endTime2": "20:00",
-  "personA": "机动组卢佚柯",
-  "personB": "司士钊",
-  "note": "第三班"
- },
- {
-  "date": "2027-01-07",
-  "startTime": "18:00",
-  "endTime": "23:59",
-  "startTime2": "20:00",
-  "endTime2": "23:59",
-  "personA": "鱼鱼",
-  "personB": "徐晟轶",
-  "note": "第四班，原打卡至24:30，原直播至24:30"
  },
  {
   "date": "2027-01-08",
